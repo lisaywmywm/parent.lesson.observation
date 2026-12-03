@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小一家長觀課問卷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, gentle, welcoming — a note home from a P.1 classroom.
+IDEA: a pastel feedback card handed out after class; each question is its own coloured slip.
+PICTURE: four large smiling-face answer buttons per question, with a small classroom scene in the header.
+COLOUR and TYPE: peach-cream ground, lavender / mint / peach / butter / sky slips, plum ink; Noto Sans TC + Quicksand.
+LAYOUT: one calm column, header scene, question slips, comments, submit; a thank-you screen; teacher results at #results.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fdf3ee,#221c29);--card:light-dark(#ffffff,#2d2636);--ink:light-dark(#3b2f4a,#f2ecf7);--soft:light-dark(#76688a,#b9aecb);
+--line:light-dark(#efe3dc,#3e3549);--accent:light-dark(#8d6fd6,#c4b0f5);--accent-ink:light-dark(#ffffff,#221c29);
+--lav:light-dark(#ece5fb,#3a3150);--mint:light-dark(#dcf3e8,#26413a);--peach:light-dark(#ffe6da,#4a3330);--butter:light-dark(#fff3cc,#463f27);--sky:light-dark(#dfeefb,#283a4c);--rose:light-dark(#fde2ec,#4a2e3c);
+--f1:light-dark(#7cc7a4,#7cc7a4);--f2:light-dark(#a9d8f2,#8ec4e3);--f3:light-dark(#f7c59f,#e3b08b);--f4:light-dark(#f2a1b5,#e08ea3);
+--err:light-dark(#c2416b,#f39ab6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,1.2vw + 12px,18px)/1.6 "Noto Sans TC","Quicksand",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 48px}
+header{padding:clamp(20px,4vw,40px) 0 8px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;align-items:center}
+.school{font-size:15px;color:var(--soft);margin:0 0 4px;font-weight:500}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;font-weight:900;text-wrap:balance}
+.intro{margin:0;color:var(--soft)}
+.scene{width:100%;height:auto;display:block}
+.ttl span{display:block;white-space:nowrap}.ttl{font-size:clamp(22px,3.9vw,34px)}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+@media(max-width:700px){header{grid-template-columns:1fr}.side{order:-1;align-items:center}.side .tlogin{align-self:flex-end;margin-top:-4px}.scene{max-width:240px;margin:0 auto}.ttl{font-size:clamp(20px,6vw,40px)}}
+.slip{background:var(--card);border-radius:22px;padding:18px clamp(14px,3vw,24px) 20px;margin:16px 0;border:2px solid transparent;transition:border-color .2s}
+.slip.missing{border-color:var(--err)}
+.qhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 18px Quicksand,sans-serif}
+.qt{font-size:clamp(17px,1vw + 13px,20px);font-weight:700;margin:4px 0 0;line-height:1.45}
+.qe{display:block;font-size:14px;color:var(--soft);font-weight:400;margin-top:2px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0}
+.opt label{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;min-height:44px;border-radius:16px;background:var(--bg);border:2px solid var(--line);cursor:pointer;text-align:center;font-size:15px;font-weight:500;line-height:1.3;transition:transform .15s,background .15s,border-color .15s}
+.opt label svg{width:44px;height:44px}
+.opt input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
+.opt input:checked+label{border-color:var(--ink);transform:translateY(-2px)}
+.opt.o1 input:checked+label{background:var(--f1)}.opt.o2 input:checked+label{background:var(--f2)}
+.opt.o3 input:checked+label{background:var(--f3)}.opt.o4 input:checked+label{background:var(--f4)}
+.opt input:checked+label{color:#2c2238}
+.small{font-size:12px;color:var(--soft);display:block}
+@media(max-width:520px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opt label{padding:12px 6px}}
+@media(max-width:360px){.wrap{padding-inline:10px}.slip{padding-inline:12px}.opt label svg{width:36px;height:36px}.opt label{font-size:14px}#dayChips{grid-template-columns:1fr}}
+@media(min-width:1100px){.opt label svg{width:52px;height:52px}.opt label{font-size:16px;padding:16px 6px 14px}}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:10px}
+#dayChips{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.chip label{width:100%;justify-content:center;text-align:center;white-space:nowrap;padding:0 12px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0}
+.chip label{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--bg);border:2px solid var(--line);cursor:pointer;font-weight:500}
+.chip input:checked+label{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
+textarea{width:100%;min-height:130px;font-family:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;resize:vertical}
+textarea:focus{outline:3px solid var(--accent);outline-offset:1px}
+.btn{font:700 18px "Noto Sans TC",sans-serif;min-height:52px;padding:0 32px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.prev{margin:8px 0 0;padding:12px 18px;border-radius:16px;background:var(--mint);font-weight:500;text-align:center}
+#form.locked .opt label,#form.locked .chip label{cursor:default}
+#form.locked .opt input:not(:checked)+label,#form.locked .chip input:not(:checked)+label{opacity:.55}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin-top:24px}
+.msg{text-align:center;color:var(--err);font-weight:500;min-height:1.6em;margin:12px 0 0}
+.note{text-align:center;font-size:13px;color:var(--soft);margin-top:28px}
+.note a{color:var(--soft)}
+.tlogin{font:500 14px "Noto Sans TC",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
+.tlogin:hover{color:var(--ink);border-color:var(--soft)}
+.tlogin:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:light-dark(rgba(59,47,74,.35),rgba(0,0,0,.55))}
+.mcard{width:min(420px,100%);background:var(--card);border-radius:24px;padding:24px clamp(18px,4vw,28px);box-shadow:0 20px 50px rgba(59,47,74,.25)}
+.mcard h2{margin:0 0 4px;font-size:24px}
+.mcard p{margin:0 0 14px;color:var(--soft)}
+.mcard p.msg{color:var(--err);margin:10px 0 0}
+.mcard input{width:100%;font-family:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+.mcard input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.hidden{display:none!important}
+.thanks{text-align:center;padding:clamp(40px,10vh,100px) 16px}
+.thanks svg{width:min(260px,70vw);height:auto}
+.thanks h2{font-size:clamp(28px,5vw,40px);margin:14px 0 6px;font-weight:900}
+.thanks p{color:var(--soft);margin:0 0 6px}
+/* results */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 8px}
+.stat{background:var(--card);border-radius:18px;padding:14px 16px}
+.stat b{display:block;font:700 clamp(28px,5vw,36px)/1.1 Quicksand,sans-serif}
+.stat>span{font-size:14px;color:var(--soft)}
+.stat b.cls{font:500 17px/1.5 Quicksand,"Noto Sans TC",sans-serif;margin-bottom:4px}
+.cl{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.cl span:last-child{font-weight:700}
+.bar{display:flex;height:30px;border-radius:10px;overflow:hidden;background:var(--line);margin-top:6px}
+.bar i{display:block;height:100%;font:700 13px/30px Quicksand,sans-serif;color:#2c2238;text-align:center;font-style:normal;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin:8px 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.rq{background:var(--card);border-radius:18px;padding:14px 18px;margin:10px 0}
+.rq p{margin:0;font-weight:500}
+.rq .pos{font-size:14px;color:var(--soft);margin-top:4px}
+.comments{list-style:none;padding:0;margin:0}
+.comments li{background:var(--card);border-radius:16px;padding:12px 16px;margin:8px 0;display:flex;gap:12px;align-items:flex-start}
+.comments .ctext{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
+.rh{display:block;font-size:15px}
+.ans{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:4px 0}
+.ans span{white-space:nowrap}
+.rc{display:block;font-size:15px;margin-top:2px}
+.cact{flex:none;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.del{font:500 14px "Noto Sans TC",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--soft);cursor:pointer}
+.del:hover,.del.warn{border-color:var(--err);color:var(--err)}
+.del.warn{background:var(--err);color:var(--card)}
+.del:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:520px){.comments li{flex-direction:column}.cact{align-self:flex-end}}
+.comments small{display:block;color:var(--soft);font-size:13px;margin-top:4px}
+h2.sec{font-size:22px;margin:28px 0 6px}
+select{font-family:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- SURVEY -->
+<section id="survey">
+  <header>
+    <div>
+      <h1 class="ttl"><span>「小一家長到校參觀課堂學習」</span><span>家長問卷</span></h1>
+      <p class="intro">感謝 閣下抽空出席是次活動！</p>
+    </div>
+    <div class="side">
+    <svg class="scene" viewBox="0 0 220 170" aria-hidden="true">
+        <rect x="18" y="14" width="184" height="96" rx="14" fill="var(--mint)"/>
+        <rect x="18" y="104" width="184" height="8" rx="4" fill="var(--f1)"/>
+        <path d="M40 46h52M40 62h70M40 78h38" stroke="var(--card)" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="160" cy="58" r="22" fill="var(--butter)"/>
+        <path d="M150 60q10 10 20 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="152" cy="52" r="2.6" fill="var(--ink)"/><circle cx="168" cy="52" r="2.6" fill="var(--ink)"/>
+        <g fill="var(--lav)"><rect x="30" y="128" width="46" height="30" rx="8"/><rect x="88" y="128" width="46" height="30" rx="8"/><rect x="146" y="128" width="46" height="30" rx="8"/></g>
+        <g><circle cx="53" cy="124" r="11" fill="var(--peach)"/><circle cx="111" cy="124" r="11" fill="var(--sky)"/><circle cx="169" cy="124" r="11" fill="var(--rose)"/></g>
+        <path d="M190 22l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="var(--f3)"/>
+      </svg>
+      <button class="tlogin" id="tlogin" type="button">教師登入</button>
+    </div>
+  </header>
+
+  <form id="form" novalidate>
+    <p class="prev hidden" id="prevNote">以下是您已提交的答案。</p>
+    <div class="slip" id="slip-meta">
+      <div class="qhead"><div class="num" style="background:var(--rose)">★</div>
+        <p class="qt">今天參觀的班別<span class="qe">Class visited</span></p></div>
+      <div class="chips" id="classChips"></div>
+      <div class="qhead" style="margin:18px 0 12px"><div class="num" style="background:var(--sky)">★</div>
+        <p class="qt">參觀日期<span class="qe">Date of visit</span></p></div>
+      <div class="chips" id="dayChips"></div>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="slip">
+      <div class="qhead"><div class="num" style="background:var(--butter)">✎</div>
+        <p class="qt">其他意見<span class="qe">Other comments (optional)</span></p></div>
+      <textarea id="comment" maxlength="1000"></textarea>
+    </div>
+
+    <p class="msg" id="msg" role="alert"></p>
+    <div class="actions"><button class="btn" id="submit" type="submit">提交問卷</button></div>
+  </form>
+</section>
+
+<!-- TEACHER LOGIN -->
+<div class="modal hidden" id="login" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <form class="mcard" id="loginForm" novalidate>
+    <h2 id="loginTitle">教師登入</h2>
+    <p>請輸入密碼以查看問卷結果。</p>
+    <label for="pw" class="small" style="font-size:14px">密碼</label>
+    <input type="password" id="pw" autocomplete="current-password">
+    <p class="msg" id="pwMsg" role="alert"></p>
+    <div class="actions" style="margin-top:8px"><button class="btn" type="submit">登入</button><button class="btn ghost" type="button" id="pwCancel">取消</button></div>
+  </form>
+</div>
+
+<!-- THANK YOU -->
+<section id="thanks" class="thanks hidden" aria-live="polite">
+  <svg viewBox="0 0 260 180" aria-hidden="true">
+    <circle cx="130" cy="92" r="70" fill="var(--butter)"/>
+    <circle cx="106" cy="80" r="7" fill="var(--ink)"/><circle cx="154" cy="80" r="7" fill="var(--ink)"/>
+    <path d="M98 108q32 30 64 0" stroke="var(--ink)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="90" cy="102" r="9" fill="var(--f4)" opacity=".6"/><circle cx="170" cy="102" r="9" fill="var(--f4)" opacity=".6"/>
+    <path d="M28 40l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z" fill="var(--f3)"/>
+    <path d="M222 30l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="var(--f2)"/>
+    <circle cx="232" cy="130" r="10" fill="var(--f1)"/><circle cx="34" cy="140" r="8" fill="var(--lav)"/>
+  </svg>
+  <h2>謝謝您的寶貴意見！</h2>
+  <p>Thank you for your feedback.</p>
+  <div class="actions"><button class="btn" id="back" type="button">返回問卷</button></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="hidden">
+  <header style="grid-template-columns:1fr">
+    <div>
+      <h1>小一家長觀課問卷結果</h1>
+      <p class="intro" id="rStatus">載入中…</p>
+    </div>
+  </header>
+  <div class="actions" style="justify-content:flex-start;margin-top:0">
+    <label for="rClass" class="small" style="font-size:15px">篩選班別</label>
+    <select id="rClass"><option value="">全部班別</option></select>
+    <label for="rDay" class="small" style="font-size:15px">篩選日期</label>
+    <select id="rDay"><option value="">全部日期</option></select>
+    <button class="btn" id="xlsx" type="button">匯出 Excel</button>
+    <button class="btn ghost" type="button" id="logout">登出並返回問卷</button>
+    <button class="btn ghost" type="button" id="unlockDev">允許此裝置再填寫</button>
+  </div>
+  <p class="msg" id="copyMsg" style="color:var(--soft)"></p>
+  <div class="stats" id="stats"></div>
+  <div class="legend" id="legend"></div>
+  <div id="rq"></div>
+  <h2 class="sec">其他意見</h2>
+  <ul class="comments" id="comments"></ul>
+  <h2 class="sec">所有回應</h2>
+  <p class="small" style="font-size:14px;margin:0 0 6px">刪除回應會連同該家長的評分及意見一併移除，並會從統計中扣除。</p>
+  <ul class="comments" id="resp"></ul>
+</section>
+
+</div>
+<script>
+{
+const CLASSES=["1A","1B","1C","1D"];
+const DAYS=["07/12/2026（星期一）","08/12/2026（星期二）","09/12/2026（星期三）","10/12/2026（星期四）"];
+const SCALE=[
+  {v:4,t:"非常同意",e:"Strongly agree"},
+  {v:3,t:"同意",e:"Agree"},
+  {v:2,t:"不同意",e:"Disagree"},
+  {v:1,t:"非常不同意",e:"Strongly disagree"}];
+const QS=[
+  {id:"q1",t:"我覺得「電子教學」能提升學生學習的興趣。",e:"e-Learning raises pupils' interest in learning."},
+  {id:"q2",t:"我覺得課堂學習氣氛愉快和有趣。",e:"The lesson atmosphere was happy and interesting."},
+  {id:"q3",t:"通過參觀，我加深認識小朋友在課堂學習的情況。",e:"The visit helped me understand how my child learns in class."},
+  {id:"q8",t:"我覺得老師能透過不同的教學活動，幫助小朋友掌握學習內容。",e:"The teacher used a variety of activities to help pupils learn."},
+  {id:"q9",t:"我覺得小朋友已逐漸適應小學的學習生活。",e:"My child is settling into primary school learning."}];
+const TINTS=["var(--lav)","var(--mint)","var(--peach)","var(--sky)","var(--butter)","var(--rose)","var(--lav)"];
+const FACE={4:"M14 26q10 11 20 0",3:"M15 27q9 6 18 0",2:"M15 30q9-5 18 0",1:"M14 32q10-10 20 0"};
+const FILL={4:"var(--f1)",3:"var(--f2)",2:"var(--f3)",1:"var(--f4)"};
+const face=v=>`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="${FILL[v]}"/><circle cx="17" cy="19" r="2.6" fill="#3b2f4a"/><circle cx="31" cy="19" r="2.6" fill="#3b2f4a"/><path d="${FACE[v]}" stroke="#3b2f4a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+$("classChips").innerHTML=CLASSES.map(c=>`<span class="chip"><input type="radio" name="cls" id="c-${c}" value="${c}"><label for="c-${c}">${c}</label></span>`).join("");
+$("dayChips").innerHTML=DAYS.map((d,i)=>`<span class="chip"><input type="radio" name="day" id="d-${i}" value="${d}"><label for="d-${i}">${d}</label></span>`).join("");
+$("questions").innerHTML=QS.map((q,i)=>`
+<fieldset class="slip" id="slip-${q.id}" style="margin:16px 0">
+  <legend class="hidden">${q.t}</legend>
+  <div class="qhead"><div class="num" style="background:${TINTS[i]}">${i+1}</div>
+    <p class="qt">${q.t}<span class="qe">${q.e}</span></p></div>
+  <div class="opts">${SCALE.map(o=>`<span class="opt o${5-o.v}"><input type="radio" name="${q.id}" id="${q.id}-${o.v}" value="${o.v}"><label for="${q.id}-${o.v}">${face(o.v)}${o.t}<span class="small">${o.e}</span></label></span>`).join("")}</div>
+</fieldset>`).join("");
+document.querySelectorAll("fieldset.slip").forEach(f=>{f.style.border="2px solid transparent";f.style.minInlineSize="0"});
+
+let db=null;
+const dbReady=(async()=>{try{db=await window.claude?.use?.("db")}catch(e){db=null}return db})();
+
+$("form").addEventListener("change",e=>{const s=e.target.closest(".slip");if(s)s.classList.remove("missing")});
+
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const fd=new FormData($("form"));
+  const missing=QS.filter(q=>!fd.get(q.id));
+  QS.forEach(q=>$("slip-"+q.id).classList.toggle("missing",missing.includes(q)));
+  const metaMiss=[!fd.get("cls")&&"班別",!fd.get("day")&&"參觀日期"].filter(Boolean);
+  $("slip-meta").classList.toggle("missing",metaMiss.length>0);
+  if(missing.length||metaMiss.length){
+    const parts=[];
+    if(metaMiss.length)parts.push(`請選擇${metaMiss.join("及")}`);
+    if(missing.length)parts.push(`尚有 ${missing.length} 題未回答（第 ${missing.map(q=>QS.indexOf(q)+1).join("、")} 題）`);
+    $("msg").textContent=parts.join("；")+"，請完成後再提交。";
+    (metaMiss.length?$("slip-meta"):$("slip-"+missing[0].id)).scrollIntoView({behavior:"smooth",block:"center"});return;
+  }
+  if(isDone()){showMain();return}
+  const rec={cls:fd.get("cls")||"",day:fd.get("day")||"",comment:$("comment").value.trim(),at:new Date().toISOString()};
+  QS.forEach(q=>rec[q.id]=Number(fd.get(q.id)));
+  $("submit").disabled=true;$("msg").textContent="提交中…";
+  await dbReady;
+  if(!db){$("submit").disabled=false;$("msg").textContent="未能連線，問卷尚未儲存。請通知在場老師。";return}
+  try{
+    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    await db.collection("responses").doc(id).set(rec);setDone(true,rec);
+    $("msg").textContent="";showThanks();
+  }catch(err){$("msg").textContent="提交失敗，請再試一次或通知在場老師。"}
+  finally{syncSubmit()}
+});
+
+const DONE_KEY="lwcps-p1-survey-2026-done";
+function isDone(){try{return localStorage.getItem(DONE_KEY)==="1"}catch(e){return false}}
+function setDone(v,rec){try{if(v){localStorage.setItem(DONE_KEY,"1");if(rec)localStorage.setItem(DONE_KEY+"-ans",JSON.stringify(rec))}else{localStorage.removeItem(DONE_KEY);localStorage.removeItem(DONE_KEY+"-ans")}}catch(e){}}
+function savedAns(){try{return JSON.parse(localStorage.getItem(DONE_KEY+"-ans")||"null")}catch(e){return null}}
+function applyLock(){
+  const f=$("form"),d=isDone(),a=d?savedAns():null;
+  f.classList.toggle("locked",d);$("prevNote").classList.toggle("hidden",!a);
+  f.querySelectorAll("input").forEach(i=>{i.disabled=d});$("comment").readOnly=d;
+  if(a){
+    f.querySelectorAll("input").forEach(i=>{i.checked=false});
+    const pick=(n,v)=>{const el=f.querySelector(`input[name="${n}"][value="${CSS.escape(String(v))}"]`);if(el)el.checked=true};
+    pick("cls",a.cls);pick("day",a.day);QS.forEach(q=>pick(q.id,a[q.id]));$("comment").value=a.comment||"";
+  }else if(!d&&f.classList.contains("was-locked")){resetForm()}
+  f.classList.toggle("was-locked",d);
+}
+function resetForm(){$("form").reset();document.querySelectorAll(".missing").forEach(x=>x.classList.remove("missing"));$("msg").textContent=""}
+let viewing=false;
+function syncSubmit(){const d=isDone();$("submit").disabled=d;$("submit").textContent=d?"已提交":"提交問卷"}
+function showMain(){
+  applyLock();
+  const t=isDone()&&!viewing;$("survey").classList.toggle("hidden",t);$("thanks").classList.toggle("hidden",!t);syncSubmit();
+}
+$("back").addEventListener("click",()=>{viewing=true;showMain();window.scrollTo(0,0)});
+function showThanks(){resetForm();viewing=false;showMain();window.scrollTo(0,0)}
+
+// ---------- results ----------
+let rows=[],unsub=null,pending=null,pendingR=null;
+const LAB={4:"非常同意",3:"同意",2:"不同意",1:"非常不同意"};
+$("rClass").innerHTML+=CLASSES.map(c=>`<option value="${c}">${c}</option>`).join("");
+$("legend").innerHTML=SCALE.map(o=>`<span style="--c:${FILL[o.v]}">${o.t}</span>`).join("");
+$("rClass").addEventListener("change",renderResults);
+$("rDay").innerHTML+=DAYS.map(d=>`<option value="${d}">${d}</option>`).join("");
+$("rDay").addEventListener("change",renderResults);
+
+async function openResults(){
+  $("survey").classList.add("hidden");$("thanks").classList.add("hidden");$("results").classList.remove("hidden");
+  if(unsub)return;
+  $("rStatus").textContent="載入中…";
+  const t=setTimeout(()=>{if(!rows.length)$("rStatus").textContent="未能載入結果。只有問卷擁有人或編輯者可查看。"},10000);
+  await dbReady;
+  if(!db){clearTimeout(t);$("rStatus").textContent="未能連線，請確認已登入。";return}
+  try{
+    unsub=db.collection("responses").onSnapshot(snap=>{
+      clearTimeout(t);
+      rows=(snap.docs||snap).map(d=>{const v=typeof d.data==="function"?d.data():d;return v?{...v,_id:d.id??v._id}:null}).filter(Boolean);
+      renderResults();
+    },err=>{clearTimeout(t);$("rStatus").textContent="未能載入結果。只有問卷擁有人或編輯者可查看。"});
+  }catch(err){clearTimeout(t);$("rStatus").textContent="未能載入結果。"}
+}
+
+function renderResults(){
+  const f=$("rClass").value,fdy=$("rDay").value;
+  const R=rows.filter(r=>(!f||r.cls===f)&&(!fdy||r.day===fdy));
+  const tag=[f,fdy].filter(Boolean).join("，");
+  $("rStatus").textContent=R.length?`共收到 ${R.length} 份回應${tag?`（${tag}）`:""}。資料即時更新。`:"暫時未有回應。";
+  const allAgree=R.length?Math.round(100*R.reduce((a,r)=>a+QS.filter(q=>r[q.id]>=3).length,0)/(R.length*QS.length)):0;
+  const comm=R.filter(r=>r.comment).length;
+  const byCls=CLASSES.map(c=>`<span class="cl"><span>${c}</span><span>${rows.filter(r=>r.cls===c).length}</span></span>`).join("");
+  $("stats").innerHTML=`<div class="stat"><b>${R.length}</b><span>份回應</span></div>
+  <div class="stat"><b>${allAgree}%</b><span>整體「同意」或以上</span></div>
+  <div class="stat"><b>${comm}</b><span>份附有其他意見</span></div>
+  <div class="stat"><b class="cls">${byCls}</b><span>各班回應數目</span></div>`;
+  $("rq").innerHTML=QS.map((q,i)=>{
+    const cnt={1:0,2:0,3:0,4:0};R.forEach(r=>{if(cnt[r[q.id]]!==undefined)cnt[r[q.id]]++});
+    const n=R.length||1;const pos=Math.round(100*(cnt[4]+cnt[3])/n);
+    const segs=SCALE.map(o=>{const p=100*cnt[o.v]/n;return p?`<i style="width:${p}%;background:${FILL[o.v]}" title="${o.t} ${cnt[o.v]}">${p>=9?Math.round(p)+"%":""}</i>`:""}).join("");
+    return `<div class="rq"><p>${i+1}. ${q.t}</p><div class="bar">${segs}</div>
+    <p class="pos">同意或以上：${R.length?pos:0}% · 非常同意 ${cnt[4]} · 同意 ${cnt[3]} · 不同意 ${cnt[2]} · 非常不同意 ${cnt[1]}</p></div>`}).join("");
+  const S=[...R].sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  $("resp").innerHTML=S.length?S.map(r=>`<li><div class="ctext"><b class="rh">${esc(r.cls||"未填班別")} · ${esc(r.day||"未填日期")}</b><span class="ans">${QS.map((q,i)=>`<span>Q${i+1} ${esc(LAB[r[q.id]]||"—")}</span>`).join("")}</span>${r.comment?`<span class="rc">意見：${esc(r.comment)}</span>`:""}<small>${esc(fmt(r.at))}</small></div><div class="cact" data-id="${esc(r._id)}">${pendingR===r._id?`<button class="del warn" type="button" data-act="yes">確定刪除回應</button><button class="del" type="button" data-act="no">取消</button>`:`<button class="del" type="button" data-act="ask" aria-label="刪除此回應">刪除回應</button>`}</div></li>`).join(""):`<li style="color:var(--soft)">暫時未有回應。</li>`;
+  const C=R.filter(r=>r.comment).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  $("comments").innerHTML=C.length?C.map(r=>`<li><div class="ctext">${esc(r.comment)}<small>${esc(r.cls||"未填班別")} · ${esc(r.day||"未填日期")} · ${esc(fmt(r.at))}</small></div><div class="cact" data-id="${esc(r._id)}">${pending===r._id?`<button class="del warn" type="button" data-act="yes">確定刪除</button><button class="del" type="button" data-act="no">取消</button>`:`<button class="del" type="button" data-act="ask" aria-label="刪除此意見">刪除</button>`}</div></li>`).join(""):`<li style="color:var(--soft)">暫時未有意見。</li>`;
+}
+function fmt(iso){const d=new Date(iso);if(isNaN(d))return"";const p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
+
+$("resp").addEventListener("click",async e=>{
+  const btn=e.target.closest("button[data-act]");if(!btn)return;
+  const id=btn.parentElement.dataset.id;if(!id)return;
+  const act=btn.dataset.act;
+  if(act==="ask"){pendingR=id;renderResults();return}
+  if(act==="no"){pendingR=null;renderResults();return}
+  btn.disabled=true;btn.textContent="刪除中…";
+  try{await db.collection("responses").doc(id).delete();pendingR=null;
+    rows=rows.filter(x=>x._id!==id);$("copyMsg").textContent="已刪除該份回應。";renderResults()}
+  catch(err){btn.disabled=false;btn.textContent="確定刪除回應";$("copyMsg").textContent="未能刪除，請確認你有編輯權限。"}
+});
+$("comments").addEventListener("click",async e=>{
+  const btn=e.target.closest("button[data-act]");if(!btn)return;
+  const id=btn.parentElement.dataset.id;if(!id)return;
+  const act=btn.dataset.act;
+  if(act==="ask"){pending=id;renderResults();return}
+  if(act==="no"){pending=null;renderResults();return}
+  btn.disabled=true;btn.textContent="刪除中…";
+  try{await db.collection("responses").doc(id).update({comment:""});pending=null;$("copyMsg").textContent="已刪除該則意見（評分保留）。";
+    const r=rows.find(x=>x._id===id);if(r)r.comment="";renderResults()}
+  catch(err){btn.disabled=false;btn.textContent="確定刪除";$("copyMsg").textContent="未能刪除，請確認你有編輯權限。"}
+});
+
+// ---------- Excel export (builds .xlsx in the browser, no library) ----------
+const dlReady=(async()=>{try{return await window.claude?.use?.("downloads")}catch(e){return null}})();
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zip(files){
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  const u16=n=>[n&255,(n>>8)&255],u32=n=>[n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255];
+  for(const f of files){
+    const name=enc.encode(f.name),data=enc.encode(f.data),crc=crc32(data);
+    const common=[...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0)];
+    const lh=new Uint8Array([...u32(0x04034b50),...common]);
+    parts.push(lh,name,data);
+    cen.push(new Uint8Array([...u32(0x02014b50),...u16(20),...common,...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),name);
+    off+=lh.length+name.length+data.length;
+  }
+  const cenLen=cen.reduce((a,b)=>a+b.length,0);
+  const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cenLen),...u32(off),...u16(0)]);
+  return new Blob([...parts,...cen,end]);
+}
+const xe=v=>String(v??"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const colL=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-1-m)/26}return s};
+function sheetXml(data,widths,styles){
+  const cols=`<cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols>`;
+  const rowsX=data.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{
+    const ref=colL(ci)+(ri+1),st=(styles&&styles(ri,ci))||0;
+    if(v===null||v===undefined||v==="")return st?`<c r="${ref}" s="${st}"/>`:"";
+    if(typeof v==="number")return `<c r="${ref}" s="${st}"><v>${v}</v></c>`;
+    return `<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`}).join("")}</row>`).join("");
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>${cols}<sheetData>${rowsX}</sheetData></worksheet>`;
+}
+function buildXlsx(sheets){
+  const ns='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const files=[
+    {name:"[Content_Types].xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`},
+    {name:"_rels/.rels",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+    {name:"xl/workbook.xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook ${ns}><sheets>${sheets.map((s,i)=>`<sheet name="${xe(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`},
+    {name:"xl/_rels/workbook.xml.rels",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {name:"xl/styles.xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0%"/></numFmts><fonts count="2"><font><sz val="12"/><name val="Microsoft JhengHei"/></font><font><b/><sz val="12"/><name val="Microsoft JhengHei"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFECE5FB"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`},
+    ...sheets.map((s,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,data:sheetXml(s.rows,s.widths,s.styles)}))
+  ];
+  return zip(files);
+}
+function makeWorkbook(){
+  const all=[...rows].sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+  const r1=[["提交時間","參觀日期","班別",...QS.map((q,i)=>`Q${i+1} ${q.t}`),"其他意見"],
+    ...all.map(r=>[fmt(r.at),r.day||"",r.cls||"",...QS.map(q=>LAB[r[q.id]]||""),r.comment||""])];
+  const n=all.length;
+  const r2=[["題目","非常同意","同意","不同意","非常不同意","回應數目","同意或以上"]];
+  QS.forEach((q,i)=>{const c={1:0,2:0,3:0,4:0};all.forEach(r=>{if(c[r[q.id]]!==undefined)c[r[q.id]]++});
+    r2.push([`Q${i+1} ${q.t}`,c[4],c[3],c[2],c[1],n,n?(c[4]+c[3])/n:0])});
+  r2.push([]);const hdr=[r2.length];r2.push(["班別","回應數目"]);CLASSES.forEach(c=>r2.push([c,all.filter(r=>r.cls===c).length]));
+  r2.push([]);hdr.push(r2.length);r2.push(["參觀日期","回應數目"]);DAYS.forEach(d=>r2.push([d,all.filter(r=>r.day===d).length]));
+  r2.push([]);r2.push(["總回應數目",n]);
+  const pctRows=new Set(QS.map((_,i)=>i+1));
+  return buildXlsx([
+    {name:"所有回應",rows:r1,widths:[18,22,8,...QS.map(()=>16),50],styles:(ri,ci)=>ri===0?1:(ci===r1[0].length-1?2:0)},
+    {name:"統計",rows:r2,widths:[60,12,10,10,12,12,14],styles:(ri,ci)=>(ri===0||hdr.includes(ri))?1:(pctRows.has(ri)&&ci===6?3:(ci===0?2:0))}
+  ]);
+}
+$("xlsx").addEventListener("click",async()=>{
+  const dl=await dlReady;
+  if(!dl){$("copyMsg").textContent="此裝置未能下載檔案，請改用電腦或瀏覽器開啟。";return}
+  if(!rows.length){$("copyMsg").textContent="暫時未有回應可匯出。";return}
+  const d=new Date(),p=x=>String(x).padStart(2,"0");
+  try{const res=await dl.save({filename:`小一家長觀課問卷結果 ${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.xlsx`,data:makeWorkbook()});
+    $("copyMsg").textContent=""}
+  catch(e){const c=e?.code;$("copyMsg").textContent=c==="declined"?"已取消下載。":c==="rate_limited"?"請稍候再試。":c==="host_unavailable"?"此應用程式未能儲存檔案，請在電腦或瀏覽器開啟。":"未能匯出，請再試一次。"}
+});
+
+
+const PW_HASH="73f0879db84f8e584f460677be25fee20b4022c89ed86d4fd5e08d3a2ca09fa2";
+let unlocked=false;
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function openLogin(){$("pw").value="";$("pwMsg").textContent="";$("login").classList.remove("hidden");setTimeout(()=>$("pw").focus(),30)}
+function closeLogin(){$("login").classList.add("hidden")}
+$("tlogin").addEventListener("click",openLogin);
+$("pwCancel").addEventListener("click",closeLogin);
+$("login").addEventListener("click",e=>{if(e.target===$("login"))closeLogin()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("login").classList.contains("hidden"))closeLogin()});
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  let ok=false;try{ok=(await sha($("pw").value))===PW_HASH}catch(err){ok=false}
+  if(!ok){$("pwMsg").textContent="密碼不正確，請再試一次。";$("pw").select();return}
+  unlocked=true;closeLogin();
+  if(location.hash==="#results")route();else location.hash="results";
+});
+$("unlockDev").addEventListener("click",()=>{setDone(false);$("copyMsg").textContent="此裝置已可再次填寫問卷。"});
+$("logout").addEventListener("click",()=>{unlocked=false;location.hash="";route()});
+function route(){if(location.hash==="#results"&&!unlocked){history.replaceState(null,"",location.pathname+location.search)}
+  if(location.hash==="#results"&&unlocked)openResults();else{unlocked=false;$("results").classList.add("hidden");showMain()}}
+window.addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
+Skip to main content
+小一家長觀課問卷
+Gemini
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小一家長觀課問卷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, gentle, welcoming — a note home from a P.1 classroom.
+IDEA: a pastel feedback card handed out after class; each question is its own coloured slip.
+PICTURE: four large smiling-face answer buttons per question, with a small classroom scene in the header.
+COLOUR and TYPE: peach-cream ground, lavender / mint / peach / butter / sky slips, plum ink; Noto Sans TC + Quicksand.
+LAYOUT: one calm column, header scene, question slips, comments, submit; a thank-you screen; teacher results at #results.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fdf3ee,#221c29);--card:light-dark(#ffffff,#2d2636);--ink:light-dark(#3b2f4a,#f2ecf7);--soft:light-dark(#76688a,#b9aecb);
+--line:light-dark(#efe3dc,#3e3549);--accent:light-dark(#8d6fd6,#c4b0f5);--accent-ink:light-dark(#ffffff,#221c29);
+--lav:light-dark(#ece5fb,#3a3150);--mint:light-dark(#dcf3e8,#26413a);--peach:light-dark(#ffe6da,#4a3330);--butter:light-dark(#fff3cc,#463f27);--sky:light-dark(#dfeefb,#283a4c);--rose:light-dark(#fde2ec,#4a2e3c);
+--f1:light-dark(#7cc7a4,#7cc7a4);--f2:light-dark(#a9d8f2,#8ec4e3);--f3:light-dark(#f7c59f,#e3b08b);--f4:light-dark(#f2a1b5,#e08ea3);
+--err:light-dark(#c2416b,#f39ab6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,1.2vw + 12px,18px)/1.6 "Noto Sans TC","Quicksand",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 48px}
+header{padding:clamp(20px,4vw,40px) 0 8px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;align-items:center}
+.school{font-size:15px;color:var(--soft);margin:0 0 4px;font-weight:500}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;font-weight:900;text-wrap:balance}
+.intro{margin:0;color:var(--soft)}
+.scene{width:100%;height:auto;display:block}
+.ttl span{display:block;white-space:nowrap}.ttl{font-size:clamp(22px,3.9vw,34px)}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+@media(max-width:700px){header{grid-template-columns:1fr}.side{order:-1;align-items:center}.side .tlogin{align-self:flex-end;margin-top:-4px}.scene{max-width:240px;margin:0 auto}.ttl{font-size:clamp(20px,6vw,40px)}}
+.slip{background:var(--card);border-radius:22px;pad
+Gemini 4 Hydrogen
+Ran for 53s
+
+Action history
+為了讓家長提交的「小一家長觀課問卷」回覆可以跨裝置安全儲存，並讓老師登入後即時查看統計結果（#results），請先在上方畫面確認啟用 Firebase（Firestore 資料庫與教師登入驗證）。完成後我會立即為您建置完整的問卷與教師統計頁面。
+Firebase terms accepted, continue setting up database.
+Gemini 4 Hydrogen
+Ran for 4m 2s
+
+Action history
+Here are key actions taken for the app:
+
+Installed 3 packages
+Built
+已為您完成「小一家長觀課問卷」網頁應用：家長不需登入即可在粉彩意見卡與四款笑臉評分按鈕上點選回饋並送出，畫面支援淺色／深色模式及課室插畫頁首，送出後會顯示溫馨的感謝頁。
+點選右上角「老師查看結果」或前往 #results，可使用您的授權教師 Google 帳號（lisaywmywm@gmail.com）登入查看即時問卷統計、班別與科目篩選、家長留言、問卷文字設定以及匯出 CSV；正式廣泛發佈給家長使用前，建議先檢視已部署的資料庫安全規則以確保符合學校管理需求。
+i can't see the app
+Gemini 4 Hydrogen
+Ran for 57s
+
+Action history
+Here are key actions taken for the app:
+
+Built
+I replaced light-dark() CSS colors with standard CSS variables for broader browser compatibility and restarted the dev server so the newly installed Firebase packages and updated app code take effect. Please click the refresh icon on the preview pane (or reload the preview tab) to see the survey app.
+please make the app with the above html code and Firebase terms accepted, continue setting up database.
+Paste December 03, 2026 - 9:48PM
+Gemini 4 Hydrogen
+Ran for 2m 29s
+
+Action history
+Here are key actions taken for the app:
+
+Built
+已依照您提供的完整程式碼與版面設計建置「小一家長觀課問卷」，保留所有雙語題目（班別 1A–1D、4 個觀課日期、5 題笑臉評分、其他意見）、課室與感謝頁插畫、裝置重複作答鎖定，以及兩張工作表的 .xlsx Excel 匯出功能，並已串接 Firebase Firestore 資料庫與安全規則。
+點選「教師登入」即可使用授權教師 Google 帳號（lisaywmywm@gmail.com）登入 #results 即時查看統計、篩選班別與日期、刪除留言或整筆回應，以及允許目前裝置再次填寫；若預覽畫面仍顯示舊內容，請重新整理預覽視窗。廣泛發佈給家長使用前，建議先檢視已部署的資料庫安全規則。
+i do not want to publish this app
+Gemini 4 Hydrogen
+Ran for 7s
+沒問題，這個應用程式目前只存在於您的私人 AI Studio 工作區預覽中，並未對外公開發佈或分享連結。
+如果您希望更進一步限制存取（例如關閉公開填寫權限、改為僅限本機瀏覽器儲存而不連接雲端資料庫，或想取得單一離線 HTML 檔案自行保存），請告訴我您的需求，我可以立即為您調整。
+Make changes, add new features, ask for anything
+
+/#results
+
